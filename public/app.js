@@ -65,7 +65,7 @@ async function scan() {
   let index = 0; $('#scanMessage').textContent = messages[0];
   const timer = setInterval(() => $('#scanMessage').textContent = messages[Math.min(++index, messages.length - 1)], 380);
   try {
-    const endpoint = state.mode === 'preview' ? '/api/demo-scan' : '/api/scan';
+    const endpoint = state.mode === 'preview' ? 'api/demo-scan' : 'api/scan';
     const payload = await request(endpoint, { method: 'POST', body: JSON.stringify({ path: $('#folderPath').value, settings: settings() }) });
     await new Promise((resolve) => setTimeout(resolve, 650));
     render(payload);
@@ -75,7 +75,7 @@ async function scan() {
 
 async function init() {
   try {
-    const status = await request('/api/status'); state.mode = status.mode;
+    const status = await request('api/status'); state.mode = status.mode;
     $('#folderPath').value = status.defaultPath || 'C:\\Users\\you\\Downloads (데모)';
     const modeLabels = { local: '● 로컬 제어 모드', remote: '● 인증된 원격 제어', preview: '◉ 안전 미리보기' };
     $('#modeBadge').textContent = modeLabels[status.mode] || '연결 오류';
@@ -94,12 +94,12 @@ $('#applyBtn').addEventListener('click', () => $('#confirmDialog').showModal());
 $('#confirmDialog').addEventListener('close', async () => {
   if ($('#confirmDialog').returnValue !== 'confirm') return;
   $('#applyBtn').disabled = true; $('#applyBtn').textContent = '정리 중…';
-  try { const result = await request('/api/apply', { method: 'POST', body: JSON.stringify({ scanId: state.scanId }) }); state.canUndo = true; $('#undoBtn').classList.remove('hidden'); toast(`${result.moved}개 파일을 안전하게 정리했습니다.`); await scan(); }
+  try { const result = await request('api/apply', { method: 'POST', body: JSON.stringify({ scanId: state.scanId }) }); state.canUndo = true; $('#undoBtn').classList.remove('hidden'); toast(`${result.moved}개 파일을 안전하게 정리했습니다.`); await scan(); }
   catch (error) { toast(error.message); }
   finally { $('#applyBtn').textContent = '정리 적용하기 →'; }
 });
 $('#undoBtn').addEventListener('click', async () => {
-  try { const result = await request('/api/undo', { method: 'POST', body: '{}' }); $('#undoBtn').classList.add('hidden'); toast(`${result.restored}개 파일을 원래 위치로 복원했습니다.`); await scan(); } catch (error) { toast(error.message); }
+  try { const result = await request('api/undo', { method: 'POST', body: '{}' }); $('#undoBtn').classList.add('hidden'); toast(`${result.restored}개 파일을 원래 위치로 복원했습니다.`); await scan(); } catch (error) { toast(error.message); }
 });
 $('#themeBtn').addEventListener('click', () => document.body.classList.toggle('light'));
 init();

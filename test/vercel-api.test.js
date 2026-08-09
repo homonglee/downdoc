@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
 import statusHandler from '../api/status.js';
 import demoScanHandler from '../api/demo-scan.js';
@@ -40,5 +41,16 @@ test('Vercel rejects every local-control API action', () => {
     blockedControlHandler({ query: { action } }, response);
     assert.equal(response.statusCode, 403);
     assert.match(response.body.error, /로컬 파일 제어/);
+  }
+});
+
+test('web assets and API requests remain inside a reverse-proxy base path', () => {
+  const index = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+  assert.match(index, /href="\.\/styles\.css"/);
+  assert.match(index, /src="\.\/app\.js"/);
+  assert.doesNotMatch(app, /['"]\/api\//);
+  for (const endpoint of ['api/status', 'api/demo-scan', 'api/scan', 'api/apply', 'api/undo']) {
+    assert.match(app, new RegExp(`['"]${endpoint.replace('/', '\\/')}`));
   }
 });
