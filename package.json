@@ -1,0 +1,11 @@
+{
+  "name": "downdoc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "check": "node --check src/core.js && node --check src/server.js && node --check public/app.js && node --check public/auth.js && node --check api/status.js && node --check api/demo-scan.js && node --check \"api/[action].js\""
+  }
+}

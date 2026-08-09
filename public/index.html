@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1015">
+  <title>DownDoc — 다운로드 폴더 클리닉</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="DownDoc 홈"><span class="brand-mark">D</span><span>DownDoc</span></a>
+      <nav aria-label="주 메뉴">
+        <a class="nav-item active" href="#dashboard"><span>⌂</span><b>대시보드</b></a>
+        <a class="nav-item" href="#rules"><span>⌘</span><b>정리 규칙</b></a>
+        <a class="nav-item" href="#history"><span>↶</span><b>실행 기록</b></a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="agent-dot"><i></i><span>Hermes Local Agent</span></div>
+        <small id="agentMode">연결 확인 중</small>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div><p class="eyebrow">DOWNLOADS HEALTHCARE</p><h1>다운로드 폴더 클리닉</h1></div>
+        <div class="top-actions"><span class="mode-badge" id="modeBadge">확인 중</span><button class="icon-btn" id="themeBtn" aria-label="테마 전환">◐</button></div>
+      </header>
+
+      <section class="hero" id="dashboard">
+        <div class="hero-copy">
+          <span class="pill"><i></i> AI가 아닌, 투명한 로컬 규칙으로</span>
+          <h2>쌓인 파일을 진단하고,<br><em>한 번에 정리하세요.</em></h2>
+          <p>파일은 외부로 전송되지 않습니다. 스캔부터 실행 취소까지 이 컴퓨터 안에서 처리됩니다.</p>
+        </div>
+        <div class="health-orbit" aria-label="폴더 건강 점수">
+          <svg viewBox="0 0 120 120" role="img"><circle cx="60" cy="60" r="50"></circle><circle class="progress" cx="60" cy="60" r="50"></circle></svg>
+          <div><strong id="healthScore">--</strong><span>건강 점수</span></div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="control-panel card">
+          <div class="section-head"><div><span class="step">01</span><h3>정리할 폴더</h3></div><span class="safe-label">읽기 우선</span></div>
+          <label class="path-field"><span>⌁</span><input id="folderPath" aria-label="정리할 폴더 경로" readonly><button id="scanBtn">폴더 스캔 <b>→</b></button></label>
+          <div class="privacy-note"><span>✓</span><p><b>로컬 전용 처리</b><br>스캔 결과와 파일 내용은 서버나 클라우드로 전송하지 않습니다.</p></div>
+
+          <div class="divider"></div>
+          <div class="section-head"><div><span class="step">02</span><h3>자동 분류 규칙</h3></div><button class="text-btn" id="allRules">모두 켜기</button></div>
+          <div class="rule-grid" id="rules">
+            <label class="rule blue"><input type="checkbox" data-rule="documents" checked><span class="rule-icon">Aa</span><span><b>문서</b><small>PDF, DOCX, XLSX</small></span><i></i></label>
+            <label class="rule violet"><input type="checkbox" data-rule="images" checked><span class="rule-icon">▧</span><span><b>이미지</b><small>JPG, PNG, WEBP</small></span><i></i></label>
+            <label class="rule coral"><input type="checkbox" data-rule="installers" checked><span class="rule-icon">↓</span><span><b>설치 파일</b><small>EXE, MSI, ZIP</small></span><i></i></label>
+            <label class="rule mint"><input type="checkbox" data-rule="screenshots" checked><span class="rule-icon">⌗</span><span><b>스크린샷</b><small>이름 패턴 자동 감지</small></span><i></i></label>
+            <label class="rule amber"><input type="checkbox" data-rule="duplicates" checked><span class="rule-icon">≡</span><span><b>중복 파일</b><small>SHA-256 내용 비교</small></span><i></i></label>
+            <label class="rule slate"><input type="checkbox" data-rule="others" checked><span class="rule-icon">••</span><span><b>기타</b><small>나머지 파일 모음</small></span><i></i></label>
+          </div>
+
+          <div class="rename-row">
+            <div><b>파일명 표준화</b><small>날짜_파일명_해시 형식으로 바꿉니다</small></div>
+            <label class="switch"><input id="renameToggle" type="checkbox"><span></span></label>
+          </div>
+        </div>
+
+        <div class="report-panel card">
+          <div class="report-empty" id="emptyState">
+            <div class="scan-visual"><span>⌕</span><i></i><i></i><i></i></div>
+            <h3>폴더 진단을 시작해 보세요</h3><p>스캔하면 파일 유형, 용량, 중복 여부와<br>정리 후 위치를 미리 보여드립니다.</p>
+            <ul><li><b>1</b>파일 탐색</li><li><b>2</b>규칙 적용</li><li><b>3</b>변경 미리보기</li></ul>
+          </div>
+
+          <div class="loading-state hidden" id="loadingState">
+            <div class="scanner"><div></div><span>⌕</span></div><h3>폴더를 진단하고 있어요</h3><p id="scanMessage">파일 목록 확인 중…</p>
+          </div>
+
+          <div class="report-content hidden" id="reportContent">
+            <div class="report-head"><div><span class="step done">✓</span><div><h3>진단 리포트</h3><p id="scanSummary">스캔 완료</p></div></div><button class="ghost-btn" id="rescanBtn">↻ 다시 스캔</button></div>
+            <div class="metrics">
+              <article><span>전체 파일</span><strong id="fileCount">0</strong><small>개</small></article>
+              <article><span>정리 대상</span><strong id="planCount">0</strong><small>개</small></article>
+              <article class="warning"><span>중복 발견</span><strong id="duplicateCount">0</strong><small>개</small></article>
+              <article><span>총 용량</span><strong id="totalSize">0</strong><small>MB</small></article>
+            </div>
+            <div class="category-bars" id="categoryBars"></div>
+            <div class="preview-head"><h4>변경 미리보기</h4><span>원본 → 정리 위치</span></div>
+            <div class="file-list" id="fileList"></div>
+            <div class="action-bar"><div><span>✓</span><p><b id="readyCount">0개 파일</b><small>삭제 없이 폴더 이동만 수행</small></p></div><button class="undo-btn hidden" id="undoBtn">실행 취소</button><button class="primary-btn" id="applyBtn">정리 적용하기 <b>→</b></button></div>
+          </div>
+        </div>
+      </section>
+      <footer><span>DownDoc v1.0</span><p>Hermes Local Agent · 당신의 파일은 당신의 컴퓨터에만</p><span>삭제 없는 안전 정리</span></footer>
+    </main>
+  </div>
+
+  <dialog id="confirmDialog"><form method="dialog"><span class="dialog-icon">✓</span><h3>이 정리 계획을 적용할까요?</h3><p><b id="confirmCount">0개</b> 파일을 새 폴더로 이동합니다.<br>작업 직후 한 번 실행 취소할 수 있습니다.</p><div><button value="cancel" class="ghost-btn">취소</button><button value="confirm" class="primary-btn">안전하게 정리</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

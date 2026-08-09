@@ -1,0 +1,9 @@
+.vercel/
+.chrome-*/
+.e2e-*/
+.qa/
+*.png
+*.log
+public-check.html
+.env
+.env.*
